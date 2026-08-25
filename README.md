@@ -10,7 +10,7 @@ Please update your C#/.NET code and projects to the latest LTS version of Micros
 
 ## CodeBrix.Platform.Fonts.OpenSans supports:
 
-* The Open Sans variable font (`OpenSans.ttf`) covering the full weight axis (300-800) and italic axis, used directly on every platform.
+* The Open Sans variable font (`OpenSans.ttf`) covering the full weight axis (300-800) and width axis (75-100) — it has no italic axis; italics come from the static files below — used directly on every platform.
 * 36 static `.ttf` font files covering the Light/Regular/Medium/SemiBold/Bold/ExtraBold weights in Normal, Italic, Condensed, Condensed-Italic, SemiCondensed, and SemiCondensed-Italic stretches — for platforms that resolve fonts through the static-instance manifest.
 * A `.ttf.manifest` JSON file that maps `font_style` / `font_weight` / `font_stretch` triples to the matching static font file.
 * A `CODEBRIX-DEVELOP.json` descriptor that tells CodeBrix.Develop how to wire this font into a generated application and which software-keyboard layouts the package's glyph coverage supports.

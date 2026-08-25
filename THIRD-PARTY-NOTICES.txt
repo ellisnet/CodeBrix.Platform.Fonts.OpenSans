@@ -90,7 +90,7 @@ NuGet under the same name.
    shipped under `lib/net7.0/Uno.Fonts.OpenSans/Fonts/`):
 
      - src/CodeBrix.Platform.Fonts.OpenSans/Fonts/OpenSans.ttf
-         (the Open Sans variable font covering weights 300-800 plus italic axis)
+         (the Open Sans variable font covering weights 300-800 and widths 75-100; it has no italic axis)
      - src/CodeBrix.Platform.Fonts.OpenSans/Fonts/OpenSans-Light.ttf
      - src/CodeBrix.Platform.Fonts.OpenSans/Fonts/OpenSans-LightItalic.ttf
      - src/CodeBrix.Platform.Fonts.OpenSans/Fonts/OpenSans-Regular.ttf
