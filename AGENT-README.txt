@@ -36,7 +36,7 @@ those files a stable content-folder name. Everything a consumer uses is data:
 Provenance (one line): the Open Sans `.ttf` binaries are redistributed
 bit-for-bit unmodified, and the packaging shape — the `.targets` logic, the
 `.uprimarker` mechanism and the `.ttf.manifest` JSON format — is adapted from
-the upstream font-packaging project release 2.8.1, retargeted to .NET 10 and
+the upstream font-packaging project, retargeted to .NET 10 and
 renamed into the CodeBrix content-folder name. Do NOT use the upstream
 `ms-appx:///` content-folder name in URIs; only the CodeBrix folder name
 shipped by this package resolves.

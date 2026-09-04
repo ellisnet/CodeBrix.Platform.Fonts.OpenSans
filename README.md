@@ -8,6 +8,19 @@ CodeBrix.Platform.Fonts.OpenSans supports applications and assemblies that targe
 Microsoft .NET version 10.0 is a Long-Term Supported (LTS) version of .NET, and was released on Nov 11, 2025; and will be actively supported by Microsoft until Nov 14, 2028.
 Please update your C#/.NET code and projects to the latest LTS version of Microsoft .NET.
 
+## Installation
+
+```
+dotnet add package CodeBrix.Platform.Fonts.OpenSans.ApacheLicenseForever
+```
+
+Note that the NuGet package ID and the assembly name are different - there is no package named plain `CodeBrix.Platform.Fonts.OpenSans`:
+
+* NuGet package ID: `CodeBrix.Platform.Fonts.OpenSans.ApacheLicenseForever`
+* Assembly and content-folder name: `CodeBrix.Platform.Fonts.OpenSans` - the name that the `ms-appx:///CodeBrix.Platform.Fonts.OpenSans/Fonts/...` URIs shown below resolve against.
+
+The assembly carries no managed API and nothing to `using` - everything a consumer uses is a font file path or an MSBuild property. The package has no dependencies beyond .NET itself.
+
 ## CodeBrix.Platform.Fonts.OpenSans supports:
 
 * The Open Sans variable font (`OpenSans.ttf`) covering the full weight axis (300-800) and width axis (75-100) — it has no italic axis; italics come from the static files below — used directly on every platform.
@@ -44,12 +57,23 @@ Note that the font URI carries no `#FamilyName` fragment. CodeBrix.Platform stri
 
 ## Script coverage
 
-Open Sans covers 36 of the 38 software-keyboard layouts CodeBrix.Platform ships. It has no Georgian or Armenian glyphs, and this package bundles no companion fonts to supply them — see the sibling `CodeBrix.Platform.Fonts.Roboto` and `CodeBrix.Platform.Fonts.Merriweather` packages, which do.
+Open Sans covers every software-keyboard layout CodeBrix.Platform ships except the Georgian and Armenian ones: it has no glyphs for those two scripts, and this package bundles no companion fonts to supply them — see the sibling `CodeBrix.Platform.Fonts.Roboto` and `CodeBrix.Platform.Fonts.Merriweather` packages, which do.
+
+## Documentation
+
+The NuGet package includes `AGENT-README.txt`, a complete reference and usage guide written for AI coding agents - point your agent at that file when it is writing code or XAML against this package. It covers the font inventory, the manifest format, weight/style/stretch selection and the script-coverage rules.
+
+Additional sample code and usage examples are available in the `CodeBrix.Platform.Fonts.OpenSans.Tests` project:
+https://github.com/ellisnet/CodeBrix.Platform.Fonts.OpenSans/tree/main/tests/CodeBrix.Platform.Fonts.OpenSans.Tests
 
 ## License
 
-The library code, the `.targets` file, and the package wrapper are licensed under the Apache License, Version 2.0. see: https://en.wikipedia.org/wiki/Apache_License
+CodeBrix.Platform.Fonts.OpenSans is licensed under the Apache License 2.0 - see the
+[LICENSE](https://github.com/ellisnet/CodeBrix.Platform.Fonts.OpenSans/blob/main/LICENSE) file. That covers the
+library code, the `.targets` file and the package wrapper.
 
-The Open Sans font files (`*.ttf`) themselves are licensed under the SIL Open Font License, Version 1.1 — see the bundled `OFL.txt` file. The combined NuGet package is published under the SPDX expression `Apache-2.0 AND OFL-1.1`.
+The Open Sans font files (`*.ttf`) themselves are licensed under the SIL Open Font License, Version 1.1 — see the
+bundled `OFL.txt` file. The combined NuGet package is published under the SPDX expression `Apache-2.0 AND OFL-1.1`.
 
-See `THIRD-PARTY-NOTICES.txt` for the full attribution of the bundled font family.
+For licensing and provenance information about the open source code included in
+this package, see [THIRD-PARTY-NOTICES.txt](https://github.com/ellisnet/CodeBrix.Platform.Fonts.OpenSans/blob/main/THIRD-PARTY-NOTICES.txt).

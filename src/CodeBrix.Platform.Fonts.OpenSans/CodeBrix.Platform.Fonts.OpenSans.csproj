@@ -56,7 +56,7 @@
     <Product>CodeBrix.Platform.Fonts.OpenSans</Product>
     <Title>CodeBrix.Platform.Fonts.OpenSans</Title>
     <Authors>Jeremy Ellis</Authors>
-    <Description>A .NET 10 redistribution of the Open Sans font family, packaged for the CodeBrix family. Ships the Open Sans variable font plus 36 static .ttf files (Light/Regular/Medium/SemiBold/Bold/ExtraBold weights in Normal/Italic styles across Normal/Condensed/SemiCondensed stretches), a Uno-compatible .ttf.manifest JSON, and a buildTransitive .targets file that prunes the unused half of the font set at consumer-build time.</Description>
+    <Description>A .NET 10 redistribution of the Open Sans font family, packaged for the CodeBrix family. Ships the Open Sans variable font plus 36 static .ttf files (Light/Regular/Medium/SemiBold/Bold/ExtraBold weights in Normal/Italic styles across Normal/Condensed/SemiCondensed stretches), a .ttf.manifest JSON, and a buildTransitive .targets file that prunes the unused half of the font set at consumer-build time.</Description>
     <PackageLicenseExpression>Apache-2.0 AND OFL-1.1</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/ellisnet/CodeBrix.Platform.Fonts.OpenSans</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ellisnet/CodeBrix.Platform.Fonts.OpenSans</RepositoryUrl>

@@ -48,6 +48,9 @@ REPOSITORY LAYOUT
     OFL.txt                       SIL OFL 1.1, for the bundled fonts (packed)
     THIRD-PARTY-NOTICES.txt       per-file attribution (packed)
     icon-codebrix-128.png         package icon (packed)
+    global.json                   selects the Microsoft.Testing.Platform test
+                                  runner; pins no SDK version (not packed)
+    .gitignore                    (not packed)
     AGENTS.md, CLAUDE.md, .clinerules, .cursorrules,
     .cursor/rules/agent-readme.mdc, .windsurfrules,
     .github/copilot-instructions.md, .junie/guidelines.md
@@ -76,8 +79,9 @@ REPOSITORY LAYOUT
       TargetsFileTests.cs
       TestAssetPaths.cs           single place that computes test asset paths
 
-The `.slnx` carries a "Solution Items" folder (AGENT-README.txt,
-CODEBRIX-DEVELOP.json, icon-codebrix-128.png, LICENSE, OFL.txt, README.md,
+The `.slnx` carries a "Solution Items" folder (.gitignore, AGENT-README.txt,
+CODEBRIX-DEVELOP.json, EXTRAS-README.txt, global.json, icon-codebrix-128.png,
+LICENSE, MAINTAINER-README.txt, OFL.txt, README-INDEX.txt, README.md,
 THIRD-PARTY-NOTICES.txt), a nested "Solution Items/src" folder holding the
 `.targets` file, a "Tests" folder holding the test project, and the library
 project at the root.
@@ -102,6 +106,21 @@ TESTING
 =======
 
     dotnet test CodeBrix.Platform.Fonts.OpenSans.slnx
+
+THE TEST RUNNER IS Microsoft.Testing.Platform, selected by global.json at the
+repository root. That file does NOT pin an SDK version, so the newest
+installed .NET 10 SDK is still used; it exists solely to select the runner:
+
+    { "test": { "runner": "Microsoft.Testing.Platform" } }
+
+Because the setting lives in global.json rather than in the test csproj, it
+applies to every `dotnet test` run anywhere in the repository. Keep the file
+committed -- without it `dotnet test` silently falls back to the older VSTest
+bridge.
+
+The test project's package references are Microsoft.NET.Test.Sdk, xunit.v3,
+xunit.runner.visualstudio and SilverAssertions; there is no coverage
+collector.
 
 xUnit v3 with SilverAssertions; no opt-in environment variables, no special
 prep, no network. Tests are pure file and metadata inspection and run
