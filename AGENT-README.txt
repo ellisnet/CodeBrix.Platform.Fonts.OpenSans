@@ -100,11 +100,7 @@ Examples:
     ms-appx:///CodeBrix.Platform.Fonts.OpenSans/Fonts/OpenSans_Condensed-Regular.ttf
 
 Never append a `#FamilyName` fragment to these URIs. CodeBrix.Platform strips
-the fragment before resolving the font, so it buys nothing — and on the value
-assigned to `FeatureConfiguration.Font.DefaultTextFontFamily` it actively
-breaks the startup font-manifest preload, because the ".manifest" suffix the
-preload appends then lands inside the URI fragment and is dropped by
-`Uri.PathAndQuery`.
+the fragment before resolving the font, so it buys nothing.
 
 The one C# symbol a consumer typically touches lives in CodeBrix.Platform,
 not here:
@@ -323,10 +319,18 @@ Greek), U+20B9 (rupee), U+20BD (ruble), U+20B4 (hryvnia), U+2190 (arrow),
 U+1F600 (emoji).
 
 Missing-glyph behaviour: the `.notdef` glyph (glyph 0) of these fonts is
-EMPTY — zero-length in the `glyf` table. An unsupported codepoint therefore
-renders as a blank gap, not as a tofu box. Plan for silent gaps rather than
-visible boxes when auditing coverage, and never rely on a system font to fill
-them in; CodeBrix.Platform does not fall back to system fonts.
+EMPTY — zero-length in the `glyf` table. An unsupported codepoint that no
+other font supplies therefore renders as a blank gap, not as a tofu box.
+By default CodeBrix.Platform looks for a missing character first in the
+framework's symbols font, then in
+`FeatureConfiguration.Font.FallbackFontFamilies` (empty by default) and
+then in the host machine's installed fonts; setting
+`FeatureConfiguration.Font.RestrictToEmbeddedFonts = true` before the
+first text is measured confines it to the fonts the application ships (the
+PlayTest head always turns it on; the frame-buffer emulated head turns it
+on when its launch contract asks for font isolation). Plan for silent gaps
+rather than visible boxes when auditing coverage, and do not rely on a
+host font to fill them in: ship the fonts your text needs.
 
 
 COMPLETE EXAMPLES
@@ -483,8 +487,7 @@ PERFORMANCE TIPS
 
   * Setting `DefaultTextFontFamily` is cheaper than setting `FontFamily` on
     every element, and it lets the startup font-manifest preload warm the
-    manifest once. Keeping the URI fragment-free is what makes that preload
-    fire at all.
+    manifest once.
 
   * Let the head prune. On a head where `SupportsFontManifest` is not
     `'true'`, the 36 static files are removed from the output — that is a
@@ -492,21 +495,18 @@ PERFORMANCE TIPS
     hard-referencing static files (Example 2) in code that also has to run on
     those heads.
 
-  * The variable font covers weights 300-800 continuously, so on a
-    manifest-capable head you can request intermediate weights without
-    shipping more files.
+  * On a manifest-capable head (every CodeBrix.Platform head) a weight
+    request resolves through the manifest to the nearest shipped static
+    instance, so an intermediate weight snaps to one of the six static
+    weights; CodeBrix.Platform does not apply the variable font's weight
+    axis.
 
 
 COMMON PITFALLS TO AVOID
 ========================
 
   * NEVER append `#FamilyName` to a font URI. CodeBrix.Platform strips the
-    fragment during resolution, so it never helps — and on the value assigned
-    to `FeatureConfiguration.Font.DefaultTextFontFamily` it silently disables
-    the startup manifest preload, because the ".manifest" suffix the preload
-    appends lands inside the fragment and is dropped by `Uri.PathAndQuery`.
-    The symptom is subtle: text still renders, but weight/style/stretch
-    requests stop resolving to the right static instance.
+    fragment during resolution, so it never helps.
 
   * There is no italic axis in the variable font. On a head where the statics
     are pruned (`SupportsFontManifest` not `'true'`), `FontStyle="Italic"`
@@ -533,7 +533,8 @@ COMMON PITFALLS TO AVOID
 
   * Armenian and Georgian text will not render from this package, and it
     ships no companions to supply them. Because `.notdef` is an empty glyph,
-    the failure is invisible — blank space, not boxes. If your application
+    wherever no other font supplies them the failure is invisible — blank
+    space, not boxes. If your application
     needs those scripts, use `CodeBrix.Platform.Fonts.Roboto.OflLicenseForever`
     or `CodeBrix.Platform.Fonts.Merriweather.OflLicenseForever` instead of,
     or in addition to, this package.
@@ -576,8 +577,9 @@ WHAT THIS PACKAGE DOES NOT DO
   * It does not set `SupportsFontManifest`; it only reads it.
   * It does not make itself the default font. You must set
     `DefaultTextFontFamily` or a `FontFamily` yourself.
-  * It does not fall back to a system font for missing glyphs. Missing
-    codepoints render blank.
+  * It supplies no fallback font for missing glyphs. A missing codepoint
+    that no other font supplies (see FallbackFontFamilies and
+    RestrictToEmbeddedFonts above) renders blank.
 
 
 WORKING EXAMPLES ON GITHUB
